@@ -1,0 +1,363 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+% ---------------------------------------------------------------- one switch
+\newif\ifsecondcontrol \secondcontrolfalse
+% ----------------------------------------------------------------
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\la}{\lambda}\newcommand{\si}{\sigma}\newcommand{\ga}{\gamma}\newcommand{\ka}{\kappa}\newcommand{\ep}{\varepsilon}\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}\newcommand{\ph}{\varphi}\newcommand{\ze}{\zeta}
+\newcommand{\ce}{c_{\rm e}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Phys}{\operatorname{Phys}}
+\newcommand{\cD}{\mathcal D}\newcommand{\cK}{\mathcal K}\newcommand{\cB}{\mathcal B}\newcommand{\cP}{\mathcal P}\newcommand{\cS}{\mathcal S}
+\newcommand{\cW}{\mathcal W}\newcommand{\cR}{\mathcal R}\newcommand{\cA}{\mathcal A}\newcommand{\cL}{\mathcal L}
+\newcommand{\sE}{\mathsf E}\newcommand{\sP}{\mathsf P}\newcommand{\sX}{\mathsf X}\newcommand{\Up}{\Upsilon}
+\newcommand{\CC}{\mathbb C}\newcommand{\RR}{\mathbb R}\newcommand{\TT}{\mathbb T}\newcommand{\pa}{\partial}\newcommand{\so}{\mathfrak{so}}\newcommand{\ft}{\mathfrak t}
+\newcommand{\RN}{Reissner--Nordstr\"om}\newcommand{\RNdS}{Reissner--Nordstr\"om--de~Sitter}\newcommand{\tfr}[2]{{\textstyle\frac{#1}{#2}}}
+\newcommand{\ts}{t_*}
+\emergencystretch=1.5em
+\title{Charged rotating black holes with a positive cosmological constant in every dimension: small rotation in all planes, and an instability}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 25 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Near every non-extremal \RNdS\ hole in $D\ge4$ dimensions we prove the existence of stationary charged holes whose two horizons rotate against each other with any prescribed small angular velocity $\om\in\so(D-1)$. In $D=4$ the Kerr--Newman--de~Sitter holes have this property, and Hintz proved that there are no other stationary solutions near by. For $D>4$ such holes were known numerically for equal angular momenta in odd $D$ (Brihaye and Delsate), at large $D$ (Tanabe), and by an earlier proof of the author for equal angular momenta in odd $D$. At certain charges, where the static hole has a time-independent perturbation, we obtain the rotating holes from a neighbouring static hole, and not a family through the given one. We also prove, with no symmetry besides stationarity, that the number of physical growing modes near a given rate does not change under small stationary changes of a static hole. With an earlier theorem on static holes, from a preprint of the author, it follows for $D\ge7$ and a charge above the critical charge of the static hole: all stationary holes close enough to it, and so the slowly rotating ones, have a growing mode. How slow is not quantified. We say nothing about the interior, uniqueness for $D>4$, stability, or the non-linear evolution.
+\end{abstract}
+
+\section{What was known, and the results}
+We consider the Einstein--Maxwell equations with $\Lambda>0$ in $D=n+2\ge4$ dimensions,
+\begin{equation}\label{EM} R_{ab}=\tfr{2\Lambda}n\,g_{ab}+2F_{ac}F_b{}^c-\tfr1nF^2g_{ab},\qquad\nabla^aF_{ab}=0,\qquad dF=0,\qquad F^2=F_{ab}F^{ab}.\end{equation}
+Let $N=n-1$ and let $\ga$ be the round metric of $S^n$. The static hole with mass $M$ and charge $Q$ is the \RNdS\ solution
+\begin{equation}\label{RN} ds^2=-f\,dt^2+\frac{dr^2}f+r^2\ga,\quad f=1-\la r^2-\frac{2M}{r^N}+\frac{Q^2}{r^{2N}},\quad F=\phi_0'\,dr\wedge dt,\quad\phi_0'=\frac{\ce}{r^n},\end{equation}
+with $\la=2\Lambda/(n(n+1))$ and $Q^2=2\ce^2/(nN)$. ``Static hole'' means here that $f$ has simple zeros $r_h<r_c$, the event horizon and the cosmological horizon, and is positive between them; so the hole is not extremal. $Q_{\rm ext}$ is the largest charge for given $r_h/r_c$. Up to a change of units a static hole is a pair
+\[(\rho,q)=\bigl(r_h/r_c,\ Q^2/r_h^{2N}\bigr)\in\sP=\{0<\rho<1,\ 0\le q<q_{\rm ext}(\rho)\}.\]
+
+\subsection{What was known}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{$D=4$.} The rotating charged holes are the Kerr--Newman--de~Sitter solutions. P.~Hintz \cite[Theorem 1.1]{Hi2} proved: let $(g,F)$ be a smooth solution of \eqref{EM} on a neighbourhood of the region between the two horizons that is stationary with respect to $\pa_{\ts}$ and close, in $C^m$ for some large $m$, to a non-degenerate \RNdS\ solution. Then it is, after a stationary change of coordinates, a slowly rotating Kerr--Newman--de~Sitter solution. His proof uses the non-linear stability of these holes \cite{Hi1}, which follows the work of Hintz and A.~Vasy on Kerr--de~Sitter holes \cite{HV}. So for $D=4$ Theorem \ref{T1} gives nothing beyond the known solutions. For $D>4$ we have no uniqueness statement.
+\item \emph{No charge.} The rotating holes in every $D$ and with rotation in all planes are known in closed form \cite{GLPP}. H.~Kodama \cite[Theorem 1]{Ko} proved that the regular stationary perturbations of the static holes without charge are the change of the mass and the $\lfloor(D-1)/2\rfloor$ parameters of an infinitesimal rotation.
+\item \emph{Charge and rotation, $D>4$.} Y.~Brihaye and T.~Delsate \cite{BD1,BD2} constructed charged rotating holes with $\Lambda>0$ numerically, in odd dimensions with equal angular momenta. K.~Tanabe \cite{Ta} found them at leading order in $1/D$, also for equal angular momenta, together with an instability that is connected with the one of the static holes. So in this limit, and for equal angular momenta, Theorem \ref{T4} is known. A proof of existence for equal angular momenta and odd $D$ is in the author's preprint \cite{I}. For $\Lambda=0$ J.~Kunz, F.~Navarro-L\'erida and J.~Viebahn \cite{KNV} computed charged holes with equal angular momenta numerically in $D=5$, $7$ and $9$, and A.~N.~Aliev \cite{Al} gave charged holes with one angular momentum at first order in the rotation. For $D=5$ and equal angular momenta M.~B.~Fr\"ob, I.~Khavkine, T.~M\'alek and V.~Pravda \cite{FKMP} studied the regularity at the horizon and at infinity and the boundary value problem. Exact solutions are known if the action contains Chern--Simons terms, which are absent here: in $D=5$ \cite{CLP,CCLP}, and for $\Lambda<0$ in all odd dimensions \cite{DL}.
+\item \emph{The instability of the static holes} for $D\ge7$ and large charge was discovered numerically by R.~A.~Konoplya and A.~Zhidenko \cite{KZ}; see also \cite{DS}. That there is exactly one critical charge $Q_*$ for each $r_h/r_c$ is proved in the author's preprint \cite[Theorem 12]{C}.
+\item \emph{Methods.} For $\Lambda<0$ P.~Chru\'sciel, E.~Delay and P.~Klinger \cite{CDK} constructed stationary holes with matter from an elliptic system with complex coefficients. That the stationary equations are elliptic in spite of horizons and ergoregions, if the fields are invariant under the rotations of the horizons, was observed by A.~Adam, S.~Kitchen and T.~Wiseman \cite{AKW}. The theory of modes between two horizons as poles of a family of Fredholm operators, and the stability of these poles under perturbations, are due to Vasy \cite{Va}; for tensors on slowly rotating Kerr--de~Sitter metrics in $D=4$ see \cite[Theorem 5.4 and Proposition 5.11]{HV}, and also \cite{PV}. C.~M.~Warnick \cite{Wa} characterised modes as eigenvalues of the generator of the time evolution, with the red-shift estimate of M.~Dafermos and I.~Rodnianski \cite{DR}. We quote none of these theorems as input; Section \ref{sFr} follows the last idea.
+\end{itemize}
+(Search of 25 December 2026, by titles and words: INSPIRE, DataCite since July 2026, the December list of gr-qc on arXiv in part, titles of repositories on GitHub. In these lists we found no other proof of existence, and no proof of an instability, for charged rotating holes with $\Lambda>0$ and fixed $D>4$. Not searched: Google Scholar, ADS, MathOverflow, HAL, Zenodo's own search, hexagonmath.org.)
+
+\subsection{Results}
+Let $I=[r_h,r_c]$ and $S=I\times S^n$. Choose $F_1(r)$ with $fF_1'$ smooth on $I$, $fF_1'=1$ at $r_h$, $=-1$ at $r_c$, $|fF_1'|<1$ between, and $(1-(fF_1')^2)/f>0$ on all of $I$, also at the two ends; let $F_1$ depend smoothly on the hole. In the \emph{regular coordinates} $(\ts,r,z)$, $\ts=t+F_1(r)$, $z\in S^n$, the static hole is smooth on $\RR\times S$, both ends are the future horizons, and the slices $\ts=\text{const}$ are space-like. We compare solutions on $\RR\times S$ that do not depend on $\ts$ (\emph{stationary} solutions) by the $C^k$ norm of their components in regular coordinates, after a linear change of $r$ that brings the horizons to the same places. The Lie algebra $\so(D-1)$ acts on $S^n$, and we denote the vector field that belongs to $\om$ also by $\om$.
+
+\begin{theorem}[existence]\label{T1} Let $D\ge4$, $\Lambda>0$, let $\mathsf Z$ be a compact set of static holes with this $\Lambda$, $k\in\mathbb N$ and $\ep>0$. There is $\Om_1>0$ such that for every hole in $\mathsf Z$ and every $\om\in\so(D-1)$ with $|\om|<\Om_1$ there is a smooth stationary solution of \eqref{EM} on $\RR\times S$ with the same $\Lambda$ and the following properties.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] It differs from the given static hole by less than $\ep$ in $C^k$.
+\item[(b)] $r=r_h$ and $r=r_c$ are non-degenerate Killing horizons, of $\pa_{\ts}+\om$ and of $\pa_{\ts}$ respectively. So $\om$ is the angular velocity of the event horizon relative to the cosmological one.
+\item[(c)] It is invariant under a maximal torus of $SO(D-1)$ whose Lie algebra contains $\om$.
+\item[(d)] If $\om\ne0$, no field $\pa_{\ts}+V$, $V\in\so(D-1)$, is causal on all of $S$. So the solution is not static with respect to such a field. Its angular momentum is $\mathsf I\,\om+O(|\om|^2)$ with a number $\mathsf I>0$.
+\end{enumerate}
+Let $\sX\subset\sP$ be the exceptional set of Theorem \ref{T2}. If the static hole is not in $\sX$, then for each maximal torus, with Lie algebra $\ft$, the solutions with small $\om\in\ft$ form a family that is analytic in $\om$ and contains the static hole at $\om=0$. If it is in $\sX$, our solutions belong to such families through neighbouring static holes; we do not obtain a family through the given hole.
+\end{theorem}
+\emph{Hole} always means the region between the two horizons, with both future horizons. We say nothing about the interior or the region beyond $r_c$.
+
+The exceptional set comes from static perturbations that are not spherical. For the harmonics of degree $l\ge2$ they are described by the ordinary differential equation \eqref{mas} for a master field $u_-$ (Section \ref{sStat}).
+
+\begin{theorem}[exceptional set]\label{T2} Let $\sX$ be the set of the $(\rho,q)\in\sP$ for which, for some $l\ge2$, equation \eqref{mas} has a solution $u_-\ne0$ that is smooth on $[r_h,r_c]$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $\sX$ is closed in $\sP$, and locally it is a finite union of zero sets of analytic functions that do not vanish identically. So its complement is open and dense, and $\sX$ has measure zero.
+\item[(b)] For fixed $\rho$ the exceptional charges are isolated in $[0,q_{\rm ext}(\rho))$.
+\item[(c)] $\sX$ is empty for $D=4$ and $5$. For $D\ge6$ only $2\le l\le D-4$ contribute. For $D\ge7$ all of $\sX$ has $Q\ge Q_*$, and the critical charge $Q=Q_*(\rho)$ itself belongs to $\sX$ for every $\rho$.
+\end{enumerate}
+Part (b) uses \cite[Section 5.3]{Ko}, part (c) uses \cite{C}. Theorem \ref{T1} depends on (a) only.
+\end{theorem}
+So the exception has a reason: for $D\ge7$ and $Q=Q_*$ the static hole has a regular static perturbation that is not a change of coordinates. For special directions of $\om$ there can still be a family through such a hole; see the Remark at the end of Section \ref{sEx}.
+
+A \emph{growing mode} of a stationary solution is a solution $e^{\si\ts}u(r,z)$, $\re\si>0$, of the linearised equations \eqref{EM} that is smooth on $\RR\times S$, so at both future horizons, and that no change of coordinates and of the potential removes. In Section \ref{sPers} we define the number of \emph{physical} growing modes with a rate $\si$, counted with multiplicity.
+
+\begin{theorem}[persistence]\label{T3} Let $(g_0,F_0)$ be a static hole, $D\ge4$, and $\si_0$, $\re\si_0>0$, the rate of a growing mode; let $\mathsf d\ge1$ be the number of its physical growing modes with this rate. There is $k$, and for every sufficiently small disc $V$ around $\si_0$ there is $\ep>0$, such that every smooth stationary solution $(g,F)$ of \eqref{EM} on $\RR\times S$ that is $\ep$-close to $(g_0,F_0)$ in $C^k$ and for which $r=r_h$ and $r=r_c$ are null hypersurfaces has exactly $\mathsf d$ physical growing modes with rates in $V$, counted with multiplicity.
+\end{theorem}
+No symmetry besides stationarity is used.
+
+\begin{theorem}[instability]\label{T4} Let $D\ge7$, $0<r_h/r_c<1$ and $Q_*<Q<Q_{\rm ext}$, where $Q_*$ is the critical charge of the static holes \cite[Theorem 12]{C}. Every stationary solution as in Theorem \ref{T3} that is close enough to this static hole has a growing mode. In particular there is $\Om_1>0$ such that for every $\om\in\so(D-1)$ with $|\om|<\Om_1$ the rotating holes of Theorem \ref{T1} near this static hole have a growing mode.
+\end{theorem}
+For $D=6$ the same holds for the static holes that have a growing mode; by \cite[Theorems 7 and 8]{C} these are only holes with $0.4217<r_h/r_c<0.6485$ and a charge very close to $Q_{\rm ext}$.
+
+\subsection{What is not shown}\label{sNot}
+(1) \emph{How fast the rotation may be.} $\Om_1$ is not computed. It depends on the static hole, and we do not know that it stays positive when $Q\to Q_{\rm ext}$, $Q\to Q_*$ (in Theorem \ref{T4}), $r_h/r_c\to0$ or $r_h/r_c\to1$. For the holes in $\sX$ we do not show that a family goes through the static hole. Extremal holes are not treated. (2) \emph{Uniqueness} for $D>4$: we do not show that every stationary solution near a static hole is one of ours, and Theorem \ref{T4} does not say that all rotating holes are unstable. (3) \emph{Stability.} For $D=4$ and $5$, for $D=6$ apart from the holes just named, and for $D\ge7$ and $Q\le Q_*$ the static holes have no growing mode \cite{KI,IK,C}, and we make no statement about the rotating ones; in particular not that $Q_*$ remains the threshold. Tanabe's result at large $D$ \cite[Fig.~3]{Ta} indicates that rotation lowers it. (4) \emph{Non-linear evolution.} All statements on growth concern one mode of the linearised equations. (5) \emph{The static input.} Theorem \ref{T4} uses \cite[Theorem 12 and Lemma 2]{C}, a preprint of the author that has not been reviewed by a journal.
+
+\subsection{The idea}
+\emph{Existence.} Give the two horizons slightly different angular velocities. This is a boundary value problem whose linear part is the static perturbation problem of the static hole. It is solvable if the static hole has no regular static perturbation except changes of its mass, its charge and the unit of time. This is so outside $\sX$, and next to every hole there is one outside $\sX$. The ergoregions next to the horizons do no harm: a field that does not depend on $t$ and is invariant under the torus of the rotation can be described near each horizon in the frame that rotates with this horizon, and there the equations are those of the static hole. Every rotation lies in a maximal torus, so this is no restriction.
+
+\emph{Persistence.} A growing mode is a pole of a resolvent in $\re\si>0$, and a small change of the coefficients can only move it. One has to exclude that the physical mode is exchanged with a change of coordinates or a violation of the constraints. As in \cite{I}, the number of physical modes is the number of all modes of a wave equation minus the numbers of modes of two others, and all three numbers are stable.
+
+\section{Setting}\label{sSet}
+\subsection{Equations}
+For a metric $g$ and a closed two-form $F$ put
+\[\sE_1=\mathrm{Ric}-\tfr12Rg+\Lambda g-2\bigl(F_{ac}F_b{}^c-\tfr14F^2g\bigr),\qquad(\sE_2)_b=\nabla^aF_{ab}.\]
+Then $\sE=0$ is \eqref{EM}, and for all $(g,F)$ with $dF=0$
+\begin{equation}\label{Bi}\nabla^b(\sE_2)_b=0,\qquad\nabla^a(\sE_1)_{ab}=-2(\sE_2)^cF_{bc}.\end{equation}
+A perturbation is $u=(h,a)$, $\delta g=h$, $\delta F=da$, and $\sE'(u)$ is the variation of $\sE$ at the static hole. The equations come from the action $\int\sqrt{-g}(R-2\Lambda-F^2)$, so $\sE'$ is symmetric for the pairing
+\begin{equation}\label{pair}\langle u,u'\rangle=\int\bigl(-h^{ab}h'_{ab}+4a^ba'_b\bigr)\,\mathrm{vol}.\end{equation}
+Changes of coordinates and of the potential are $\cK v=(L_\xi g,\ i_\xi F+d\chi)$, $v=(\xi,\chi)$. We write $\delta$ for minus the divergence and $\delta^*\xi=\frac12L_\xi g$.
+
+\subsection{Regular fields that do not depend on $t$}\label{sReg}
+Put $t=-it_E$. The static metric becomes $f\,dt_E^2+dr^2/f+r^2\ga$, and $F$ becomes imaginary. Near a horizon $r_e\in\{r_h,r_c\}$ the $(t_E,r)$ part is a disc with the polar angle $\ka_et_E$, $\ka_e=\frac12|f'(r_e)|$. Let $\cR$ be the set of complex tensor fields, pairs $(h,a)$, vector fields and functions that do not depend on $t_E$ and are smooth on (disc)$\times S^n$ near each horizon and smooth between them. Since the smooth rotation invariant functions on a disc are the smooth functions of $r$, and the invariant tensors are generated by $dr$, $f\,dt_E$ and the flat metric, this means in terms of $t$: near a horizon the fields are combinations, with coefficients smooth in $(r,z)$ up to the horizon, of
+\begin{equation}\label{gen} dr,\qquad f\,dt,\qquad dz^i\qquad\text{and}\qquad f^{-1}dr^2-f\,dt^2 .\end{equation}
+In particular $h_{tt},h_{ti},a_t=O(f)$, and $fh_{rr}$, $h_{tt}/f$ are smooth with $fh_{rr}+h_{tt}/f=O(f)$. A vector field $\xi^r\pa_r+\xi^t\pa_t+\xi^i\pa_i$ is in $\cR$ if and only if its components are smooth and $\xi^r=O(f)$.
+
+\subsection{Static holes}
+In Sections \ref{sStat} and \ref{sExc} we use units with $r_h=1$, and $s=r^{-N}$, $x=2M$, so $f=1-\la r^2-xs+qs^2$. For a function of $r$ we write $\dot X=r\,dX/dr$. Put
+\[y=\dot f,\qquad B=y-2f=-2+(n+1)xs-2nqs^2,\qquad\mu=2nNqs^2=4\ce^2s^2 .\]
+Then
+\begin{equation}\label{yy}\dot y+(n-3)y+2N(1-f)=\mu .\end{equation}
+From $f(1)=0$ and $f'(1)>0$ one gets $(n+1)x>2+2nq$. For fixed $\rho$ the conditions $f(1)=f(r_c)=0$ give $\la=\la_0(1-qs_c)$ with $s_c=s(r_c)$, $\la_0=(1-s_c)/(r_c^2-s_c)$, and $f'(1)$ is linear in $q$, positive at $q=0$ and decreasing. So $\sP$ is connected.
+
+\section{Static perturbations of the static hole}\label{sStat}
+\begin{proposition}\label{PN} Let $(\rho,q)\notin\sX$, and let $u=(h,a)\in\cR$ be a finite sum of harmonics of $S^n$ with $\sE'(u)=0$. Then $u=\cK v+u_0$ with $v\in\cR$ and $u_0$ spherically symmetric.\end{proposition}
+All steps below can be done for each harmonic separately. The equations have real coefficients in terms of $t$, so $u$ may be taken real. The isometry $t\mapsto-t$, $A\mapsto-A$ splits every type into an even part ($h_{tt},h_{rr},h_{ri},h_{ij},a_t$) and an odd part ($h_{tr},h_{ti},a_r,a_i$).
+
+\subsection{Odd part}
+Write the metric as $-f(dt+\theta)^2+\hat g$ and the potential as $\phi_0(dt+\theta)+b$ with one-forms $\theta,b$ on the space $(r,z)$. Let $\mathsf W=d\theta$ and $\mathsf B=\phi_0\mathsf W+db$. $\theta$ is smooth up to both horizons, since $h_{tr},h_{ti}=O(f)$. To second order in $(\theta,b)$ the action has the density $\sqrt{f\hat g}\,\bigl[\frac f4|\mathsf W|^2-|\mathsf B|^2\bigr]$, $|\mathsf W|^2=\mathsf W_{ij}\mathsf W^{ij}$.
+
+\emph{Scalar type, $l\ge1$.} $\mathsf W$ and $\mathsf B$ are multiples $\chi_1(r),\chi_2(r)$ of $dr\wedge d\mathbb S$. The $r$ component of the equation $\nabla_i(\sqrt f\,\mathsf B^{ij})=0$ gives $\chi_2=0$, and then $\nabla_i(f^{3/2}\mathsf W^{ij})=4f^{1/2}\pa_i\phi_0\,\mathsf B^{ij}=0$ gives $\chi_1=0$. So $\theta=d(\tau\mathbb S)$, with $\tau$ smooth because $h_{ti}=-f\tau\pa_i\mathbb S$, and $b$ is a gradient. This is $\cK v$ with $\xi=\tau\mathbb S\,\pa_t$.
+
+\emph{Vector type.} Let $V_i$ be a harmonic with zero divergence, $-\nabla^2V=k_V^2V$ and $m_V=k_V^2-N$. Then $m_V\ge0$, with equality if and only if $V$ is a Killing field. Let $h_{ti}=-r^2w(r)V_i$ with $w=O(f)$, and $a_i=\mathsf a(r)V_i$. The equations are
+\begin{equation}\label{vec}(r^{n+2}w')'=\frac{m_Vr^nw}f+4\ce\mathsf a',\qquad(r^{n-2}f\mathsf a')'=(m_V+2N)r^{n-4}\mathsf a+\ce w' .\end{equation}
+Multiply by $w$ and by $4\mathsf a$, integrate and add. The boundary terms vanish because $w=O(f)$, and so does $4\ce\int(\mathsf aw)'dr$. So
+\begin{equation}\label{vecen}\int_I\Bigl\{r^{n+2}w'^2+\frac{m_Vr^nw^2}f+4fr^{n-2}\mathsf a'^2+4(m_V+2N)r^{n-4}\mathsf a^2\Bigr\}dr=0,\qquad w=0,\ \mathsf a=0.\end{equation}
+
+\subsection{Even part, tensor and vector type}
+\emph{Tensor type} ($n\ge3$): $h_{ij}=2r^2H_T(r)\mathbb T_{ij}$ satisfies $(r^nfH_T')'=(k_T^2+2)r^{n-2}H_T$ \cite{KI}; multiply by $H_T$ and integrate: $H_T=0$. \emph{Vector type}: a field $\xi^i=\tau(r)V^i$ in $\cR$ removes $h_{ij}$, and $h_{ri}=r^2b(r)V_i$ is left. If $m_V>0$, $b$ enters the quadratic action only through the extrinsic curvature of the surfaces $r=\text{const}$, as a non-zero multiple of $r^nfb^2|L_V\ga|^2$. So $b=0$. If $m_V=0$, $h=L_\xi g$ with $\xi=(\int b)V$.
+
+\subsection{Even scalar type: the equations}
+Let $\mathbb S$ be a harmonic of degree $l\ge1$, $k^2=l(l+N)$, $m=k^2-n=(l-1)(l+n)$. A field $\xi\in\cR$ removes $h_{ri}$ and, for $l\ge2$, the trace-free part of $h_{ij}$ (for $l=1$ there is none); its components are algebraic in these. What remains is
+\[h=-2f\alpha\,\mathbb S\,dt^2+2f^{-1}\beta\,\mathbb S\,dr^2+2r^2G\,\mathbb S\,\ga,\qquad a=\psi\,\mathbb S\,dt,\]
+with $\alpha,\beta,G,\psi/f$ smooth on $I$ by \eqref{gen}. \emph{Let first $q>0$.} Put
+\[H=k^2+\tfr n2B=m+\tfr n2(n+1)xs-n^2qs^2,\qquad\ph=-\frac1{\ce k^2}\bigl[r^n\psi'+\ce(nG-\alpha-\beta)\bigr].\]
+The Maxwell equations are $\psi=-\ce fr^{1-n}\dot\ph$ and \eqref{e4}. The trace-free $ij$ equation, the $ri$ equation and the constraint of the surfaces $r=\text{const}$ are \eqref{e1}--\eqref{e3}:
+\begin{align}
+\label{e1}&\alpha+\beta+(n-2)G=0\qquad(\text{only for }l\ge2),\\
+\label{e2}&-\dot\alpha-N\dot G+\beta\Bigl(N+\frac y{2f}\Bigr)+\alpha\Bigl(1-\frac y{2f}\Bigr)=\frac\mu2\dot\ph,\\
+\label{e3}&\tfr n2y(\dot G-\beta)-H\alpha-NmG=\frac\mu2\bigl(nf\dot\ph+k^2\ph+nG\bigr),\\
+\label{e4}&(f\dot\ph)^{\textstyle\cdot}=Nf\dot\ph+k^2\ph+nG-\alpha-\beta .
+\end{align}
+Define $\ze$, smooth on $I$, by
+\begin{equation}\label{a1} 2f\dot G=BG+2f\beta+\tfr{k^2}n\ze .\end{equation}
+For $l\ge2$ we insert \eqref{e1} and \eqref{a1} in the other equations:
+\begin{align}
+\label{a2}&\dot\beta=\dot G+(n-2)G-\frac y{2f}\bigl(2\beta+(n-2)G\bigr)-(n-2)\beta+\frac\mu2\dot\ph,\\
+\label{a3}&4fH\beta=-k^2y\ze-nyBG+f\bigl[-4(n-2)H+4Nm+2n\mu\bigr]G+2\mu f\bigl(k^2\ph+nf\dot\ph\bigr),\\
+\label{a4}&(f\dot\ph)^{\textstyle\cdot}=Nf\dot\ph+k^2\ph+2NG .
+\end{align}
+\begin{lemma}\label{Lz} $\dot\ze+N\ze=2\beta+2NG+\mu\ph$.\end{lemma}
+\begin{proof} Differentiate \eqref{a3}, insert \eqref{a1}, \eqref{a2}, \eqref{a4}, and use \eqref{a3} once more to remove the terms with $1/f$. Let $Z$ be the difference of the two sides of the lemma. After $(n-3)$ times \eqref{a3} is added, the coefficients of $\beta$, $\ze$, $f\dot\ph$, $\ph$ and $G$ cancel, because
+\[\dot B=-\tfr{2N}n(H-m)+\mu,\quad\dot H=\tfr n2\dot B,\quad\dot\mu=-2N\mu,\quad2H=2k^2+nB,\quad B=y-2f,\]
+and what remains is $\pm k^2yZ=0$. The zeros of $y$ are isolated and $Z$ is continuous, so $Z=0$.\end{proof}
+Let $Y=r^N(2G-\ze)$ and $\mu_1=r^N\mu=2nNqs$. By \eqref{a1} and Lemma \ref{Lz}
+\begin{equation}\label{b1} f(\dot Y+\mu_1\ph)+\tfr{k^2}nY=\tfr{2H}n\,r^NG .\end{equation}
+
+\begin{lemma}[decoupling]\label{Ld} Let $A_+>0\ge A_-$ be the roots of $A^2-(n+1)xA-4mq=0$ and $L_\pm=A_\pm-2nqs$. These functions and $H$ have no zero on $I$ (see below), and $u_\pm=Y+L_\pm\ph$ satisfies
+\begin{equation}\label{mas}\Bigl(\frac{fu'}{h_1^2}\Bigr)'=\frac{U_\pm\,u}{r^2h_1^2},\qquad h_1=r^{n/2-1}L_\pm,\quad U_\pm=k^2\Bigl(1+\frac2n\ell_\pm\Bigr),\quad\ell_\pm=\frac{\dot L_\pm}{L_\pm} .\end{equation}
+\end{lemma}
+\begin{proof} Let $\ell_H=\dot H/H$. Differentiation of \eqref{b1} with \eqref{a1}, \eqref{a3}, \eqref{a4}, and \eqref{a4} with \eqref{b1} give
+\begin{align*}
+(f\dot Y)^{\textstyle\cdot}&=(N+2\ell_H)f\dot Y+k^2\bigl(1+\tfr2n\ell_H\bigr)Y+\mu_1\bigl[\tfr{2k^2}n-y+2Nf+2f\ell_H\bigr]\ph,\\
+(f\dot\ph)^{\textstyle\cdot}&=Nf\dot\ph+k^2\ph+\tfr{nNs}H\bigl[f\dot Y+\tfr{k^2}nY+\mu_1f\ph\bigr].
+\end{align*}
+Now $L_+L_-=-4qH$ and $\dot L_\pm=\mu_1$. So $\ell_H=\ell_++\ell_-$, and $nNsL_\pm/H=-2\ell_\mp$. With $L=L_\pm$ one has $(f\dot u)^{\textstyle\cdot}=(f\dot Y)^{\textstyle\cdot}+2\mu_1f\dot\ph+L(f\dot\ph)^{\textstyle\cdot}+\mu_1(y-Nf)\ph$, and all terms combine to $(f\dot u)^{\textstyle\cdot}=(N+2\ell)f\dot u+k^2(1+\frac2n\ell)u$, which is \eqref{mas}.\end{proof}
+These are the equations of Kodama and Ishibashi \cite{KI} at frequency zero; compare \cite[Section 2]{C}. Write $L_+=A_+H_+$ and $L_-=-(4q/A_+)H_-$ with
+\begin{equation}\label{HH} H_+=1-\frac{2nqs}{A_+},\qquad H_-=m+\tfr n2A_+s,\qquad H=H_+H_-,\qquad U_-=\frac{k^2\,[2m-(n-2)A_+s]}{2H_-} .\end{equation}
+\begin{lemma}\label{Lp} For $m\ge0$ and $q>0$ one has $H_+>0$, $H>0$ and $U_+\ge k^2$ on $I$. So a solution $u_+$ of \eqref{mas} that is smooth on $I$ vanishes.\end{lemma}
+\begin{proof} At $A=2nq$ the polynomial is $4n^2q^2-2n(n+1)xq-4mq\le-4q(n+m)<0$, because $(n+1)x\ge2+2nq$. So $2nq<A_+$, $H_+\ge1-2nq/A_+>0$ and $\dot H_+\ge0$; also $H_->0$. Multiply \eqref{mas} by $u$ and integrate: $fuu'/h_1^2$ vanishes at both ends, and all other terms are non-negative.\end{proof}
+
+\subsection{Even scalar type: conclusion}
+\emph{$l\ge2$, $q>0$.} $u_\pm$ are smooth on $I$. So $u_+=0$ by Lemma \ref{Lp}, and $u_-=0$ because $(\rho,q)\notin\sX$. Since $L_+\ne L_-$, $\ph=0$ and $Y=0$. Then \eqref{b1} gives $G=0$, so $\ze=0$, $\beta=0$ by \eqref{a1}, $\alpha=0$ and $\psi=0$.
+
+\emph{$l=1$, $q>0$.} Here $k^2=n$, $m=0$, and \eqref{e1} is not an equation. The fields $\xi=\frac{r^2j'}kf\,\mathbb S\,\pa_r-\frac jk\ga^{ij}\pa_i\mathbb S\,\pa_j$, $j=j(r)$, keep $h_{ri}=0$. They change
+\begin{equation}\label{res}\begin{aligned}&kG\text{ by }j+f\dot j,\quad k\beta\text{ by }f(\ddot j+\dot j)+\tfr12y\dot j,\quad k\alpha\text{ by }\tfr12y\dot j,\\&k\ph\text{ by }-j,\quad k\ze\text{ by }2f\dot j+(2f-y)j .\end{aligned}\end{equation}
+The equation of Lemma \ref{Lz} is invariant under \eqref{res}: the terms with $\ddot j$ and $\dot j$ cancel, and the coefficient of $j$ is \eqref{yy}. The function $u_+$ is invariant, too: $Y$ changes by $r^N\frac{2H}n\frac jk$, and for $m=0$ this is $L_+j/k$. In the open interval choose $j$ such that \eqref{e1} holds; this is a regular linear differential equation of second order. Then the computations for $l\ge2$ apply, so Lemma \ref{Lz} and \eqref{mas} for $u_+$ hold in this gauge, hence in the original one, where $u_+$ is smooth on $I$. So $u_+=0$. Now take $j=k\ph$, which is smooth on $I$, so $\xi\in\cR$. In the new gauge $\ph=0$, $\psi=0$, $nG=\alpha+\beta$ and $Y=u_+=0$; \eqref{b1} gives $G=0$, then $\ze=0$, $\beta=0$, $\alpha=0$. So $u=\cK v$.
+
+\emph{$q=0$.} The Maxwell field decouples; $(r^n\psi')'=k^2r^{n-2}\psi/f$ and $\psi=O(f)$ give $\psi=0$. For the metric all formulas hold with $\mu=0$ and without $\ph$; $H=m+\frac n2(n+1)xs>0$, and $Y$ satisfies \eqref{mas} with $L=H$, $A_+=(n+1)x$. This is the limit of the equation for $u_-$, and it is the one meant in the definition of $\sX$ for $q=0$. For $l\ge2$ the conclusion is as before. For $l=1$ the function $j=-\frac{nk}{2H}(2G-\ze)$ is smooth and gives $Y=0$ in the new gauge; then $G=0$, $\ze=0$, $\beta=0$, and \eqref{e3} gives $\alpha=0$. This proves Proposition \ref{PN}.\hfill$\Box$
+
+\section{The exceptional set: proof of Theorem \ref{T2}}\label{sExc}
+\emph{(a)} Fix $l\ge2$. Let $u_c$ be the solution of \eqref{mas} for $L_-$ that is analytic at the simple zero $r_c$ of $f$, $u_c(r_c)=1$. The factor $q$ of $L_-$ drops out of \eqref{mas}, so the coefficients are analytic in $(\rho,q)$ near $\sP$, also at $q=0$. Near $r=1$ one has $u_c=\mathsf a_l+\mathsf b_l\log(r-1)+\dots$, and $\mathsf b_l=\lim(r-1)u_c'$ is an analytic function on $\sP$. Every solution that is smooth at $r_c$ is a multiple of $u_c$. So the part $\sX_l$ of $\sX$ that belongs to $l$ is $\{\mathsf b_l=0\}$. If $U_->0$ on $[1,r_c]$, the hole is not in $\sX_l$, by the argument of Lemma \ref{Lp}.
+
+\emph{$\mathsf b_l$ is not identically zero.} For $q=0$ and $\rho\to1$ the function $f$ tends to one with a double zero at $1$, so $A_+=(n+1)x\to2$, and since $s\le1$ and $m\ge n+2$, $2m-(n-2)A_+s$ has a limit $\ge2(n+2)-2(n-2)=8$. So near $\rho=1$, $q=0$ no $l$ is exceptional. $\sP$ is connected, so the zero set of $\mathsf b_l$ is nowhere dense and has measure zero. \emph{Local finiteness.} On a compact part of $\sP$ we have $A_+\le(n+1)x+2(mq)^{1/2}=O(l)$, while $2m$ grows like $2l^2$. So $U_->0$ for all large $l$.
+
+\emph{(b)} For fixed $\rho$ the function $\mathsf b_l(\rho,\cdot)$ is analytic on $[0,q_{\rm ext})$. By (a) it is enough to show $\mathsf b_l(\rho,0)\ne0$. Let $q=0$ and let $Y\ne0$ be a solution of \eqref{mas} that is smooth on $I$. Define $G$ by \eqref{b1}, $\ze=2G-r^{-N}Y$, $\beta$ by \eqref{a3} and $\alpha$ by \eqref{e1}. This solves the static equations; indeed $(\ze,G)\mapsto Y$ is an injective map from the solutions of the system \eqref{a1}, \eqref{a3}, Lemma \ref{Lz}, which has dimension two, to the solutions of \eqref{mas}. $f\beta$ is smooth. At $f=0$, \eqref{a1} and \eqref{a3} give $(H-\frac n2y)f\beta=0$, and $H-\frac n2y=k^2$ there. So $\beta$ is smooth, and we have a static perturbation of the hole without charge that is regular at both horizons. Kodama's integral identity \cite[(5.3), (5.4)]{Ko} gives $\alpha=G$ for it. Then $\beta=-NG$, and \eqref{a2} becomes $n\dot G=-n(n-2)G-\frac{ny}{2f}G$, whose solutions $G\ne0$ are not bounded at $r_h$. So $G=0$ and $Y=0$, a contradiction.
+
+\emph{(c)} We quote \cite{C}. No harmonic $l\ge D-3$ grows for any charge [Theorem 6]. If two non-extremal holes have the same $\rho$ and $q_1<q_2$, and $l$ does not grow for the second one, then the first one has no static solution $u_-\ne0$ that is bounded at both horizons [Lemma 9(b)]. For each $l$ that grows for some charge there is one number $Q_l$, $0<Q_l<Q_{\rm ext}$, such that it grows if and only if $Q>Q_l$, and at $Q=Q_l$ there is a static solution that is bounded at both horizons [Theorem 12(c), (d)]. So $\sX_l=\emptyset$ if $l$ grows for no charge, in particular for $l\ge D-3$, and otherwise $\sX_l$ contains $Q_l$ and no smaller charge. For $D\ge7$ the number $Q_*=\min Q_l$ exists for every $\rho$ [Theorem 12(a)].\hfill$\Box$
+
+\section{Existence: proof of Theorem \ref{T1}}\label{sEx}
+\subsection{Function spaces}
+Let $\TT$ be a maximal torus of $SO(n+1)$ whose Lie algebra $\ft$ contains $\om$; its dimension is $m_0=\lfloor(D-1)/2\rfloor$. All maximal tori are conjugate, and conjugation is an isometry of the static hole. So it is enough to work with one $\TT$, and a bound $|\om|<\Om_1$ on $\ft$ is one on $\so(n+1)$. Let $\cR^j_\TT$ be the space of the $\TT$-invariant pairs $(h,a)$ as in $\cR$, but of H\"older class $C^{j,1/2}$ on the discs.
+
+\emph{One closed manifold for two temperatures.} Let $\ka(r)>0$ be smooth, $=\ka_h$ near $r_h$, $=\ka_c$ near $r_c$. The replacement of $dt_E$ by $d\vartheta/\ka(r)$, $\vartheta$ of period $2\pi$, is an isomorphism of $\cR^j_\TT$ onto the $C^{j,1/2}$ fields on $S^2\times S^n$ (with $r,\vartheta$ as polar coordinates of $S^2$) that are invariant under the rotation of $\vartheta$ and under $\TT$. An operator $\sum a_i(r,z,\pa_r,\pa_z)\pa_{t_E}^i$ with invariant coefficients goes over into $\sum a_i(\ka\pa_\vartheta)^i$. This has smooth coefficients on $S^2\times S^n$, agrees with the old one on invariant fields, and is elliptic if the old one is. So elliptic theory on a closed manifold applies to $\cR^j_\TT$. The same holds without $\TT$.
+
+\subsection{The map}
+Let $\eta(r)$ be smooth, $=1$ near $r_h$, $=0$ near $r_c$. The parameters are $\tau=(\tau_h,\tau_c,\tau_0)\in\RR^3$ and $\om\in\ft$. Let $\tau(r)=\tau_h\eta+\tau_c(1-\eta)$, and let $J=J_{\tau,\om}$ be the algebraic map of $t$-independent tensors that is induced by
+\begin{equation}\label{J} dt\mapsto e^{\tau(r)}dt,\qquad dr\mapsto dr,\qquad\beta\mapsto\beta-\eta\,\beta(\om)\,dt\quad\text{for one-forms }\beta\text{ on }S^n .\end{equation}
+Near $r_h$ this is, on tensors that are invariant under $t$ and $\TT$, the pull-back by the linear flow $(t,z)\mapsto(e^{\tau_h}t,\exp(-t\om)z)$, and near $r_c$ the one by $(t,z)\mapsto(e^{\tau_c}t,z)$. Here the invariance under $\TT$ is used. Put
+\[\hat g=Jg_0,\qquad\hat F=JF_0+\tau_0\eta'(r)\,dr\wedge dt,\qquad g=\hat g+Jh,\qquad F=\hat F+d(Ja),\qquad u=(h,a)\in\cR_\TT^{j+2},\]
+\begin{equation}\label{Phi}\Phi(\tau,\om;u)=J^{-1}\bigl(\sE_1(g,F)+\delta^*_gC,\ \sE_2(g,F)-dc\bigr),\qquad C=\delta_{\hat g}(Jh),\quad c=\delta_{\hat g}(Ja).\end{equation}
+Near the horizons $J$ is a pull-back, so there $\Phi(\tau,\om;u)=\Phi(0,0;u)$: the parameters enter explicitly only on a compact part of $(r_h,r_c)$. So $\Phi$ is an analytic map from a neighbourhood of $0$ in $\RR^3\times\ft\times\cR^{j+2}_\TT$ to $\cR^j_\TT$, and $\Phi(0,0;0)=0$. With $t=-it_E$ the metrics are complex; this changes nothing. We do not use the harmonic gauge, because for $\Lambda>0$ its gauge operator can have a kernel that does not consist of Killing fields.
+
+\subsection{The linear operator}
+Let $\cL=\pa_u\Phi(0,0;0)$, $\cL u=\bigl(\sE_1'(u)+\delta^*\delta h,\ \sE_2'(u)-d\delta a\bigr)$. \emph{It is elliptic.} On the $h$ with $h(\zeta,\cdot)=0$ the symbol of $\sE_1'$ is $\frac12|\zeta|^2(h-\tr h\,\Pi)$, $\Pi=g-\zeta\zeta/|\zeta|^2$, which is injective for $D\ne2$ with values in the same space. It vanishes on the products $\zeta v$, on which the symbol of $\delta^*\delta$ is an isomorphism, while this vanishes on the first space. The symbol on $a$ is $-|\zeta|^2$, and the couplings of $h$ and $a$ are of order one. \emph{It is symmetric} for \eqref{pair}: there are no boundary terms at the horizons, because the flux of a smooth vector field through small circles around a pole tends to zero. So the range of $\cL:\cR_\TT^{j+2}\to\cR_\TT^j$ is the annihilator of $\ker\cL$, and $\cL$ has index $0$, also on every $SO(n+1)$ type separately if we work without $\TT$.
+
+\emph{Kernel.} Let $\cL u=0$ and $(C,c)=(\delta h,\delta a)$. By \eqref{Bi} $\delta\sE_2'(u)=0$. So $\delta dc=0$, $c$ is constant and $\sE'_2(u)=0$. Then $\delta\sE_1'(u)=0$, so $\delta\delta^*C=0$ and $\int|\delta^*C|^2=0$, and $C$ is a Killing field in $\cR$. For every Killing field $\xi$ in $\cR$ we have $\int\langle C,\xi\rangle=\int\langle h,\delta^*\xi\rangle=0$, and $\int c=\int\delta a=0$. So $C=0$, $c=0$ and
+\begin{equation}\label{ker}\ker\cL=\{u:\ \sE'(u)=0,\ \delta h=0,\ \delta a=0\}.\end{equation}
+\emph{Killing fields of $g_0$ in $\cR$.} Such a $\xi$ preserves the scalar $\tr(\mathrm{Ric}^2)$. The Ricci tensor has the eigenvalues $(n+1)\la-\frac{2N}nE^2$ (twice) and $(n+1)\la+\frac2nE^2$ ($n$ times), $E=\ce r^{-n}$, so this scalar is not constant if $\ce\ne0$. For $\ce=0$ take the square of the curvature tensor. So $\xi^r=0$, and $L_\xi g_0=0$ gives $\xi=\text{const}\cdot\pa_t+V$, $V\in\so(n+1)$. The $\TT$-invariant ones have dimension $m_0+1$.
+
+\emph{If $\cK v\in\ker\cL$, $v\in\cR$, then $\cK v=0$.} From $\delta L_\xi g_0=0$ it follows that $\xi$ is Killing, so $i_\xi F_0+d\chi=d(\chi-\text{const}\cdot\phi_0)$; this is co-closed, so it is zero. \emph{If $\sE'(u)=0$, there is $v\in\cR$ with $u+\cK v\in\ker\cL$:} $2\delta\delta^*\xi=-\delta h$ can be solved, since $\delta h$ is orthogonal to the Killing fields, and then $\chi$ is found in the same way.
+
+The space $\ker\cL$ on $\cR$ has finite dimension and is invariant under $SO(n+1)$, so its elements are finite sums of harmonics. Proposition \ref{PN} and the last two facts give: \emph{if $(\rho,q)\notin\sX$, then $\cL$ is an isomorphism on every harmonic type except the spherically symmetric one.}
+
+\subsection{The spherically symmetric part}\label{sl0}
+On this part put $\cL_{\rm ext}(\tau,u)=\cL u+\pa_\tau\Phi(0,0;0)\,\tau$ on $\CC^3\oplus\cR$. Its index is $3$. Let $(\tau,u)$ be in its kernel, and let $\hat u$ be the total variation of $(g,F)$. As for \eqref{ker} one gets $\sE'(\hat u)=0$, $\delta h=0$ and $\delta a=0$. By Birkhoff's theorem, in linear form, $\hat u$ is the sum of a change of $M$, a change of $\ce$, a change $h_{tt}=-2\tau_1f$ of the unit of time and a term $(L_\xi g_0,d(i_\xi F_0))$ with $\xi=\xi^r(r)\pa_r+\xi^t(r)\pa_t$. We claim that the three numbers determine $(\tau,u)$. Let them be zero. Then $\xi^r/r$ is the coefficient of $\ga$ in $\frac12r^{-2}\hat u$ and smooth, and $f\hat u_{rr}=2\xi^{r\prime}-\xi^rf'/f$ and $\hat u_{tt}/f=-\xi^rf'/f$ are bounded, so $\xi^r=O(f)$, $\xi^r=c_1f/f'+\dots$ at $r_h$, and there $f\hat u_{rr}=-\hat u_{tt}/f=c_1$. But near $r_h$ $\hat u$ is an element of $\cR$ plus $-2\tau_hf\,dt^2$, and elements of $\cR$ have $fh_{rr}=-h_{tt}/f$ at $r_h$. So $\tau_h=0$, and in the same way $\tau_c=0$. The component $\hat u_{tr}=-f\xi^{t\prime}$ is $f$ times a smooth function, so $\xi^t$ is smooth and $\xi\in\cR$. The field strength gives $\tau_0\eta'dr\wedge dt+da=d(i_\xi F_0)$. The $dt$ components of $a$ and of $i_\xi F_0$ vanish at both ends, and integration over $I$ gives $\tau_0=0$. Then $a-i_\xi F_0$ is closed, a multiple of $dr$, so exact. So $u=\cK v$ with $v\in\cR$, and $u=0$. Hence the kernel has dimension $\le3$, by the index it has dimension $3$, and $\cL_{\rm ext}$ is onto. So we need no assumption on how $\ka_h$, $\ka_c$ and the potential difference depend on $M$ and $Q$.
+
+\subsection{Solutions}
+Let $(\rho,q)\notin\sX$, and let $\mathcal Y$ be a closed complement of the three-dimensional kernel of $(\tau,u)\mapsto\cL u+\pa_\tau\Phi\,\tau$ in $\CC^3\oplus\cR_\TT^{j+2}$. By the analytic implicit function theorem there is for small $\om\in\ft$ a unique small $(\tau,u)(\om)\in\mathcal Y$ with $\Phi=0$, and it is analytic in $\om$. It is smooth, because $\Phi=0$ is an elliptic system near the static metric.
+
+\emph{The field equations hold.} From $\sE_2=dc$, $\sE_1=-\delta^*_gC$ and \eqref{Bi} we get $\delta_g dc=0$ and $\delta_g\delta_g^*C=\pm2F(dc,\cdot)$. This is a linear elliptic system for $(C,c)$ of index $0$, close to the one of the static hole, whose kernel consists of the Killing fields and the constants and has dimension $m_0+2$. So its kernel has dimension at most $m_0+2$. But it contains the $m_0+2$ pairs $(\xi,0)$, $\xi\in\text{span}(\pa_t,\ft)$, and $(0,1)$, since these $\xi$ are Killing fields of $g$. So $C$ is a Killing field of $g$, $dc=0$, and $\sE_1=\sE_2=0$.
+
+\emph{The solution is real.} $\Phi$ has real coefficients in terms of $t$; choose $\mathcal Y$ real. So $g$ and $F$ are real, and $g$ has signature $(-,+,\dots,+)$ for small $\om$.
+
+\subsection{Regular coordinates and horizons}
+By \eqref{gen} and $dt=d\ts-F_1'dr$ the elements of $\cR$ are smooth in regular coordinates, for instance $f^{-1}dr^2-f\,dt^2=f^{-1}(1-(fF_1')^2)dr^2+2fF_1'd\ts dr-f\,d\ts^2$. For the rotating solution the regular pair near $r_h$ is $t'=e^{\tau_h}t$, $z'=\exp(-t\om)z$. Put
+\[\ts=t+e^{-\tau_h}F_1(r),\quad z_*=\exp(e^{-\tau_h}F_1(r)\om)z=\exp(\ts\om)z'\ \text{ near }r_h,\qquad\ts=t+e^{-\tau_c}F_1(r),\quad z_*=z\ \text{ near }r_c,\]
+and interpolate the two functions of $r$ in between. Then $\pa_{\ts}$ (at fixed $r,z_*$) is $\pa_t$ (at fixed $r,z$), the components of $(g,F)$ are smooth on $\RR\times S$, and they tend to those of the static hole in every $C^k$ as $\om\to0$. On $r=r_h$ the form $f\,dt'$ is a multiple of $dr$, so the metric induces on this surface only the metric of a sphere in $z'$. It is null, with the generator $\pa_{\ts}+\om$, whose surface gravity is $e^{\tau_h}\ka_h$. In the same way $r=r_c$ is null with the generator $\pa_{\ts}$ and the surface gravity $e^{\tau_c}\ka_c$. This proves (b) and (c).
+
+\subsection{Rotation}\label{sRot}
+\emph{Not static.} Let $K=\pa_{\ts}+V$ be causal on all of $S$. On $r=r_h$ it is tangent to a null hypersurface and causal, so it is a multiple of the generator $\pa_{\ts}+\om$; comparison of the coefficients gives $V=\om$. In the same way $V=0$ from $r=r_c$. So $\om=0$.
+
+\emph{Angular momentum.} To first order in $\om$, by the choice of $J$, the perturbation is of vector type with $V_i=\om_i$, $m_V=0$, in the notation of \eqref{vec}, but with $w=1+O(f)$ at $r_h$ and $w=O(f)$ at $r_c$. The first equation can be integrated: $r^{n+2}w'-4\ce\mathsf a=-\mathsf I$ with a constant $\mathsf I$. For a Killing field $V$ of $S^n$ that belongs to $\ft$ the angular momentum is, up to a positive factor, the integral over the sphere of $\langle V,\cdot\rangle$ with this constant, the Komar integral with its Maxwell term. As in \eqref{vecen}, with the boundary term of $-\mathsf Iw$,
+\[\int_I\bigl\{r^{n+2}w'^2+4fr^{n-2}\mathsf a'^2+8Nr^{n-4}\mathsf a^2\bigr\}dr=-\mathsf I\,\bigl[w\bigr]_{r_h}^{r_c}=\mathsf I .\]
+So $\mathsf I>0$, and $\mathsf I$ is the same for all $\om$ by symmetry. This proves (d). The number of parameters $\om$, up to conjugation, is $\lfloor(D-1)/2\rfloor$, as for the holes without charge.
+
+\subsection{End of the proof}
+Let $\mathsf Z$ and $\ep$ be given. By Theorem \ref{T2}(a) every hole of $\mathsf Z$ has, at a $C^k$ distance less than $\ep/4$, a static hole with the same $\Lambda$ outside $\sX$. The construction above, applied to this second hole, gives for all $|\om|$ below some bound rotating holes at a distance less than $\ep/4$ from it, with the same $\Lambda$, which is a constant in $\Phi$. They serve all static holes in a neighbourhood of the first one. Finitely many such neighbourhoods cover $\mathsf Z$, and $\Om_1$ is the smallest of the bounds. For a hole outside $\sX$ no second hole is needed near it, and the analytic family goes through it.\hfill$\Box$
+
+\begin{remark} (1) In \eqref{J} only the invariance under the closure of $\{\exp(s\om)\}$ is needed, and $\mathcal Y$ restricts only the spherically symmetric part. So the implicit function theorem holds in this larger class; by its uniqueness the solution near a hole outside $\sX$ does not depend on the choice of $\TT$, and it is invariant under the centraliser of $\om$ in $SO(D-1)$. (2) For $Q=0$ the uniqueness and the symmetry $a\mapsto-a$ give $F=0$, and one gets vacuum holes, as in \cite{GLPP}. (3) For odd $D$ only even $l$ matter in Theorem \ref{T1}, because the $\TT$-invariant scalar harmonics are functions of the $|z_i|^2$, $z\in\CC^{(n+1)/2}$. For odd $D$ and equal angular momenta \cite[Theorem 1]{I} gives an analytic family through every static hole, also in $\sX$, since the symmetry $U((n+1)/2)$ excludes all harmonics that could be exceptional. So at a hole in $\sX$ it can depend on the direction of $\om$ whether there is an obstacle.
+\end{remark}
+
+\section{Stationary wave operators between two horizons}\label{sFr}
+This section contains the facts on modes that we need, for every $D$, with a proof by integration by parts. It is the red-shift argument \cite{DR,Wa} at a fixed rate.
+
+\subsection{Setting}
+Let $g_\ep$, $0\le\ep\le\ep_0$, be stationary metrics on $\RR\times S$, smooth in regular coordinates, with $g_\ep^{rr}=0$ at $r=r_h$, $r_c$, where $g_0$ is the static hole. Let $\cW_\ep=g_\ep^{ab}\pa_a\pa_b+$ first order terms, with smooth matrix coefficients that do not depend on $\ts$. We assume that the coefficients of $\cW_\ep-\cW_0$ are $O(\ep)$ in $C^{k_1}$, $k_1$ large. Nothing else is assumed about the dependence on $\ep$. So ``for small $\ep$'' means: for all metrics and operators of this kind that are close enough to the static ones. On $e^{\si\ts}u$ the operator is
+\[W(\si)u=p\,\pa_r^2u+2\varrho^i\pa_r\pa_iu+g^{ij}\pa_i\pa_ju+b^r\pa_ru+b^i\pa_iu+b^0u .\]
+Here $p=g^{rr}\ge0$ vanishes exactly at the two ends, to first order, $\varrho^i=O(\ep)$, $g^{ij}$ is positive, $b^0$ is quadratic in $\si$, $b^i=2\si g^{\ts i}+\hat b^i$ with $g^{\ts i}=O(\ep)$, and $b^r=2\si g^{\ts r}+\hat b^r$, where $g^{\ts r}=1$ at $r_h$ and $=-1$ at $r_c$ for the static hole. At the ends of the static hole $b^r/f'=1+\si/\ka_e+$ a matrix that does not depend on $\si$.
+
+\emph{The generator.} Let $X_k=H^{k+1}(S)\times H^k(S)$. Extend the metric and $\cW_\ep$ smoothly to $S^1\times S^n$ in place of $S$. There the Cauchy problem is strictly hyperbolic and has a group on $H^{k+1}\times H^k$. As $r=r_h,r_c$ are null, and future directed causal curves can only leave $S$ through them, the solution on $S$ depends only on the data on $S$. So there is a strongly continuous semigroup on $X_k$. Let $\cA_\ep$ be its generator; $C^\infty(S)^2$ is invariant and dense, hence a core. $(\cA-\si)(u_0,u_1)=(G_0,G_1)$ means $u_1=\si u_0+G_0$ and $W(\si)u_0=$ (a first order operator applied to $G_0$) $+$ (a function) $G_1$.
+
+\begin{lemma}\label{Lest} Let $c_0>0$ and $\mathsf H=\{\re\si>0,\ |\im\si|<c_0\}$. There are $k_0$ and $\ep_*>0$ such that for all $\ep\le\ep_*$, all $k\ge k_0$, all $\si\in\mathsf H$ and all smooth $u$
+\begin{equation}\label{est}\|u\|_{k+1}\le C\bigl(\|W(\si)u\|_k+\|u\|_k\bigr)\qquad\text{in the norms of }H^j(S),\end{equation}
+where $C$ depends on $k$, on a bound for $|\si|$ and on bounds for the coefficients in $C^{k+1}$. The threshold $\ep_*$ does not depend on $k$.\end{lemma}
+\begin{proof} We use $\pa_r$ and finitely many rotations of $S^n$ as derivatives. Let $N_j$ be the $L^2$ norm of all derivatives of $u$ of order $k+1$ with exactly $j$ derivatives in $r$, and $R=\|W(\si)u\|_k+\|u\|_k$. $C_1,C_2,\dots$ do not depend on $k$, $\ep$, $\si$, while $C$ may depend on $k$ and on the bound for $|\si|$; $\nu>0$ is arbitrary.
+
+(A) \emph{One angular derivative.} For smooth $v$ integrate $-\re\langle W(\si)v,v\rangle$ by parts. There is no boundary term, because $p=0$ at the ends and the other second order terms contain an angular derivative. So
+\[\int g^{ij}\pa_iv\,\pa_j\bar v\le C_1\ep\|\pa_rv\|_0\|\pa_zv\|_0+C\bigl(\|W(\si)v\|_0+\|v\|_1\bigr)\|v\|_0 .\]
+Take for $v$ the derivatives of $u$ of order $k$ with $j$ derivatives in $r$. The commutator of $W(\si)$ with them has order $k+1$ and is multiplied by $\|v\|_0\le\|u\|_k$. So
+\begin{equation}\label{Nj} N_j\le C_1\ep N_{j+1}+\nu\|u\|_{k+1}+C_\nu R\qquad(0\le j\le k).\end{equation}
+(B) \emph{Away from the ends} $p>0$. Solve $\pa_r^{k-1}(W(\si)u)$ for $\pa_r^{k+1}u$. The terms of order $k+1$ are $2\varrho^i\pa_i\pa_r^ku$ and $g^{ij}\pa_i\pa_j\pa_r^{k-1}u$, with coefficients that do not grow with $k$. So the norm of $\pa_r^{k+1}u$ there is at most $C_2(\ep N_k+N_{k-1})+CR$.
+
+(C) \emph{Near $r_h$} let $P=\pa_r^{k+1}u$, $v=\pa_r^ku$. Then
+\[p\,\pa_rP+(kp'+b^r)P+2\varrho^i\pa_iP+g^{ij}\pa_i\pa_jv+2k(\pa_r\varrho^i)\pa_iv+k(\pa_rg^{ij})\pa_i\pa_j\pa_r^{k-1}u+b^i\pa_iv=\pa_r^kW(\si)u+(\text{order}\le k).\]
+Multiply by $\psi(r)\bar P$, where $\psi\ge0$ is a cut-off near $r_h$, integrate and take the real part. The first term gives $-\frac12\int\psi p'|P|^2$ and a term with $\psi'$, which is controlled by (B). The third gives only $O(\ep)|P|^2$. The fourth gives, since $P=\pa_rv$, the boundary integral $\frac12\int_{r=r_h}g^{ij}\pa_iv\pa_j\bar v\ge0$ and terms bounded by $C_2(\|\pa_zv\|_0\|P\|_0+\|\pa_zv\|_0^2)$. So
+\begin{multline*}\int\psi\bigl[(k-\tfr12)p'+2g^{\ts r}\re\si+\re\hat b^r-C_2\ep\bigr]|P|^2\\\le C_2\bigl[k(\ep N_k+N_{k-1})+(1+\ep|\si|)N_k\bigr]N_{k+1}+C_2N_k^2+CR\,\|u\|_{k+1}+(\text{the part of (B)}).\end{multline*}
+On the support of $\psi$ we have $p'\ge\frac12f'(r_h)>0$ and $g^{\ts r}>\frac12$. So for $k\ge k_0$ the bracket on the left is at least $c_1k+\re\si$ with $c_1>0$. By \eqref{Nj} $N_k\le C_1\ep N_{k+1}+\dots$ and $N_{k-1}\le C_1^2\ep^2N_{k+1}+\dots$, and $|\si|\le\re\si+c_0$. So for $\ep\le\ep_*$ all terms on the right with $N_{k+1}^2$ are absorbed, with one $\ep_*$ for all $k$. (D) At $r_c$ put $r\mapsto-r$. Then $b^r$ becomes $-b^r$, and the signs are the same. Together (A)--(D) give $N_{k+1}\le\nu'\|u\|_{k+1}+C_{\nu'}R$ with arbitrary $\nu'>0$, and with \eqref{Nj} the lemma.\end{proof}
+Ergoregions enter only through $\varrho^i$, a small term that is antisymmetric up to order zero.
+
+\begin{lemma}\label{Lfr} Let $\ep\le\ep_*$ and $k\ge k_0$. On $X_k$ the operator $\cA_\ep-\si$ is a Fredholm operator of index $0$ for $\si\in\mathsf H$, and $(\cA_\ep-\si)^{-1}$ is meromorphic in $\mathsf H$ with poles of finite rank. The principal parts do not depend on $k$, and the generalised eigenvectors are smooth on $S$.\end{lemma}
+\begin{proof} \eqref{est} gives $\|U\|_{X_k}\le C(\|(\cA-\si)U\|_{X_k}+\|U\|_{X_{k-1}})$ on the core, so on the domain. As $X_k\subset X_{k-1}$ is compact, the range is closed and the kernel has finite dimension. The index of such a family is constant on the connected set $\mathsf H$, and $\cA_\ep-\si$ is invertible if $\re\si$ is large enough, depending on $k$. The resolvents on $X_k$ and $X_{k+1}$ agree for large $\re\si$, so always. The coefficients of a principal part have finite rank, and their values on the dense subspace $X_{k+1}$ are all their values. So these lie in $X_k$ for all $k\ge k_0$.\end{proof}
+
+For a circle $\Gamma\subset\mathsf H$ without poles let $\Pi_\ep=-\frac1{2\pi i}\oint_\Gamma(\cA_\ep-\si)^{-1}d\si$. Its rank is the dimension of the space of all finite sums $\sum e^{\si_j\ts}\ts^iu_{ij}(r,z)$, $u_{ij}\in C^\infty(S)$, $\si_j$ inside $\Gamma$, that solve $\cW_\ep\psi=0$. We denote it by $\mathsf M(\cW_\ep;\Gamma)$, or $\mathsf M(\cW;\si_0)$ for a small circle around $\si_0$.
+
+\begin{proposition}\label{Prank} If $\cW_0$ has no pole on $\Gamma$, then neither has $\cW_\ep$ for small $\ep$, and $\mathsf M(\cW_\ep;\Gamma)=\mathsf M(\cW_0;\Gamma)$.\end{proposition}
+\begin{proof} Fix $k$ with $k-1\ge k_0$, and let the coefficients converge in $C^{k+2}$.
+
+(1) \emph{Uniform bound.} For a compact set $K$, contained in a fixed disc and without poles of $\cW_0$,
+\begin{equation}\label{ub}\limsup_{\ep\to0}\,\sup_K\|(\cA_\ep-\si)^{-1}\|_{X_k}\le C\Bigl(1+\sup_K\|(\cA_0-\si)^{-1}\|_{X_k\to X_{k-1}}\Bigr)\end{equation}
+with the $C$ of \eqref{est}, which does not depend on $K$. Otherwise there are $\ep_j\to0$, $\si_j\to\si$ in $K$ and smooth $U_j$ with $G_j=(\cA_{\ep_j}-\si_j)U_j$, such that $\|G_j\|_{X_k}\le1$ and $\|U_j\|_{X_{k-1}}$ exceeds the supremum on the right by a fixed amount, or, after division by the norm, $\|U_j\|_{X_{k-1}}=1$ and $G_j\to0$. By \eqref{est} $U_j$ is bounded in $X_k$. A subsequence converges weakly in $X_k$ and strongly in $X_{k-1}$ to some $U$. In $X_{k-1}$ we have $(\cA_{\ep_j}-\cA_0)U_j\to0$ and, for a subsequence, $G_j\to G$, and $\cA_0$ is closed there. So $(\cA_0-\si)U=G$ with $\|G\|_{X_k}\le1$ or $G=0$. So $U=(\cA_0-\si)^{-1}G$, a contradiction. In particular $\cA_\ep-\si$ is injective, so invertible, on $\Gamma$.
+
+(2) \emph{The rank does not decrease.} For smooth $U$, $(\cA_\ep-\si)^{-1}U-(\cA_0-\si)^{-1}U=(\cA_\ep-\si)^{-1}(\cA_0-\cA_\ep)(\cA_0-\si)^{-1}U\to0$ in $X_k$, uniformly on $\Gamma$, because $\cA_0-\cA_\ep=O(\ep)$ as a map $X_{k+1}\to X_k$. So $\Pi_\ep U\to\Pi_0U$, and $\rank\Pi_\ep\ge\rank\Pi_0$ for small $\ep$.
+
+(3) \emph{It does not increase.} Let $\si_0$ be the only pole of $\cW_0$ inside $\Gamma$, of order $J$; by (1) the general case follows. Let $\mathsf V_\ep$ be the range of $\Pi_\ep$, $T=\cA_\ep-\si_0$ on $\mathsf V_\ep$. By (1) we may replace $\Gamma$ by a circle of radius $d$ around $\si_0$ if $\ep$ is small enough, depending on $d$. From $T^i\Pi_\ep=-\frac1{2\pi i}\oint(\si-\si_0)^i(\cA_\ep-\si)^{-1}d\si$ and \eqref{ub} we get $\|T^J\Pi_\ep\|_{X_{k+1}}\le C'd$ and $\|T^i\Pi_\ep\|_{X_k}\le C(d)$. We iterate \eqref{est} at $\si_0$: for $U\in\mathsf V_\ep$
+\[\|U\|_{X_{k+1}}\le C\|TU\|_{X_{k+1}}+C\|U\|_{X_k}\le\dots\le C^J\|T^JU\|_{X_{k+1}}+C(d)\|U\|_{X_k}\le C^JC'd\,\|U\|_{X_{k+1}}+C(d)\|U\|_{X_k}.\]
+Choose $d$ with $C^JC'd\le\frac12$. Then $\|U\|_{X_{k+1}}\le C''\|U\|_{X_k}$ on $\mathsf V_\ep$, uniformly for small $\ep$. If $\rank\Pi_\ep>\rank\Pi_0=\mathsf r$ for some $\ep_j\to0$, take $\mathsf r+1$ vectors in $\mathsf V_{\ep_j}$ of norm $1$ in $X_k$, each at distance $1$ from the span of the previous ones. By compactness a subsequence converges in $X_k$ to $\mathsf r+1$ independent vectors $U$. $\Pi_\ep$ is bounded on $X_k$ uniformly in $\ep$ and converges strongly to $\Pi_0$ by (2), so $\Pi_0U=U$, a contradiction.\end{proof}
+The use of two norms is in the spirit of Keller and Liverani \cite{KL}. It is needed because $\cA_\ep-\cA_0$ loses one derivative and is not small on $X_k$.
+
+\section{Persistence and instability: proofs of Theorems \ref{T3} and \ref{T4}}\label{sPers}
+\subsection{Three wave operators, and the count}
+On a stationary solution $(g,F)$ let $\cD(h,a)$ be the variation of $\bigl(R_{ab}-\frac{2\Lambda}ng_{ab}-2F_{ac}F_b{}^c+\frac1nF^2g_{ab},\ \nabla^aF_{ab}\bigr)$, $\bar T=T-\frac12g\tr T$, and
+\[\cB(T,j)=(\delta\bar T+2i_jF,\ \delta j),\qquad\Up(h,a)=(\delta\bar h,\ \delta a),\qquad\cS(C,c)=(\delta^*C,\ -dc).\]
+Then $\cD\cK=0$, $\cB\cD=0$. Put $\cP=\cD+\cS\Up$, $\cW_G=\Up\cK$, $\cW_C=\cB\cS$. So
+\begin{equation}\label{PW}\cB\cP=\cW_C\Up,\qquad\cP\cK=\cS\cW_G,\end{equation}
+and all three operators are, up to constant factors of the components, of the form $\cW$ of Section \ref{sFr} \cite[Section 3]{I}. For $\re\si_0>0$ let $\mathsf S(\si_0)$ be the space of finite sums $e^{\si_0\ts}\sum\ts^iu_i(r,z)$ with $u_i$ smooth on $S$; it can be identified with the germs of meromorphic functions $u(\si)$ at $\si_0$ modulo holomorphic ones, by $u(\si)\mapsto\operatorname{Res}e^{\si\ts}u(\si)$. By Lemma \ref{Lfr} each of the three operators maps $\mathsf S(\si_0)$ onto itself, with a kernel of dimension $\mathsf M(\cdot;\si_0)$. Let
+\[\Phys(\si_0)=\{u\in\mathsf S(\si_0):\cD u=0\}\,/\,\cK\mathsf S(\si_0),\qquad\mathsf d=\dim\Phys(\si_0).\]
+\begin{proposition}\label{Pcount} Suppose that (i) $\cK$ is injective on $\mathsf S(\si_0)$, and (ii) for every germ $\varpi(\si)$ that is holomorphic at $\si_0$ with values in $C^\infty(S)$ there is a holomorphic germ $T$ with $\cB(\si)T(\si)=\varpi(\si)$. Then
+\begin{equation}\label{count}\mathsf M(\cP;\si_0)=\mathsf M(\cW_G;\si_0)+\mathsf M(\cW_C;\si_0)+\mathsf d .\end{equation}
+\end{proposition}
+\begin{proof} This is \cite[Proposition 3]{I}; we repeat the short proof. By \eqref{PW} $\Up$ maps $\ker\cP$ to $\ker\cW_C$, with kernel $\mathsf Z_0=\{\cD u=0,\Up u=0\}$. The map $\mathsf Z_0\to\Phys$ is onto (for $\cD u=0$ solve $\cW_Gv=-\Up u$ and take $u+\cK v$), and its kernel is $\cK\ker\cW_G$, isomorphic to $\ker\cW_G$ by (i). \emph{$\Up:\ker\cP\to\ker\cW_C$ is onto:} let $\cW_CC=0$, and let the germ $T$ represent $-\cS C$. Then $\cB T$ is holomorphic, and by (ii) we may assume $\cB T=0$ for $\si\ne\si_0$. Let $u(\si)=\cP(\si)^{-1}T(\si)$. Then $\cW_C\Up u=\cB T=0$, so $\Up u=0$ and $\cD u=T$ for $\si\ne\si_0$, that is, $\Up u=0$ and $\cD u=-\cS C$ in $\mathsf S(\si_0)$. Choose $v$ with $\cW_Gv=C$. Then $u'=u+\cK v$ has $\Up u'=C$ and $\cP u'=\cD u+\cS C=0$.\end{proof}
+
+If the class of $u$ in $\Phys(\si_0)$ is not zero, no smooth $v$ on $\RR\times S$ has $\cK v=u$. Indeed, let $\cK v=u$. For some $i$, $v_0=(\pa_{\ts}-\si_0)^iv$ is in the kernel of $\cK$ on all smooth fields. This space has finite dimension, $\pa_{\ts}$ acts on it, and by (i) $\si_0$ is not an eigenvalue. So $v_0=(\pa_{\ts}-\si_0)^iv_1$ with $\cK v_1=0$, and $v-v_1\in\mathsf S(\si_0)$, a contradiction. Also, if $\Phys(\si_0)\ne0$, it contains a class without powers of $\ts$ \cite[Lemma 6(b)]{I}. So $\mathsf d>0$ means that there is a growing mode.
+
+\begin{lemma} (ii) holds for every stationary solution near a static hole.\end{lemma}
+\begin{proof} Let $\cB(\si_0)^+$ be the adjoint of $\cB(\si_0)$ for fixed positive inner products. Up to complex conjugation and invertible bundle maps it is the operator $(\xi,\chi)\mapsto(\overline{\delta^*\xi},\ d\chi-2i_\xi F)$ at the frequency $-\si_0$. For $D\ne2$ its symbol is injective for real covectors $\ne0$ in $(r,z)$. So $\cB(\si_0)\cB(\si_0)^+$ is strongly elliptic on $S$ and has index $0$ with Dirichlet conditions. If $y$ is in its kernel, then $\cB(\si_0)^+y=0$, $y=0$ on the boundary. Extended by zero, $y$ is an $H^1$ solution of the first order system on a larger slab. There $\nabla\nabla\xi$ is determined by $\xi$ and the curvature, and $d\chi$ by $\xi$, so $(\xi,\nabla\xi,\chi)$ is parallel for a connection. It vanishes on an open set, so $y=0$. Hence $T(\si)=\cB(\si_0)^+\bigl(\cB(\si)\cB(\si_0)^+\bigr)^{-1}\varpi(\si)$ is a holomorphic germ, smooth up to the boundary.\end{proof}
+
+\begin{lemma}\label{Li} For a static hole and $\si_0\ne0$, $\cK(\si)$ is injective on $C^\infty(S)$ for $\si$ near $\si_0$, and so it is for all stationary solutions close enough to the static hole. So (i) holds.\end{lemma}
+\begin{proof} It is enough to consider $\cK(\si)$ on fields without powers of $\ts$; take the highest power. For the static hole $\cK(\si_0)v=0$ gives a Killing field $\xi=e^{\si_0t}(\cdots)$, with $\xi^r=0$ as in Section \ref{sEx}. The $tr$, $ri$, $ti$ and $tt$ components of $L_\xi g_0=0$ show that $\xi^t$ and $\xi^i$ do not depend on $r$, that $-f\pa_i\xi^t+r^2\ga_{ij}\pa_t\xi^j=0$ for all $r$, so both terms vanish, and that $\pa_t\xi^t=0$. So $\xi$ does not depend on $t$, and $\si_0\ne0$ gives $\xi=0$, $d\chi=0$, $\chi=0$. The second derivatives of $\xi$ are determined by $\xi$ and $\nabla L_\xi g$, and $d\chi$ by $\xi$ and $\cK v$. So $\|v\|_{k+1}\le C(\|\cK(\si)v\|_k+\|v\|_k)$ with one $C$ for all $\si$ near $\si_0$ and all solutions near the static hole, and by compactness injectivity persists.\end{proof}
+
+\subsection{Proof of Theorem \ref{T3}}
+Let the closed disc $V$ lie in $\re\si>0$ and be so small that $\si_0$ is the only pole of $\cP,\cW_G,\cW_C$ of the static hole in $V$ and that Lemma \ref{Li} holds in $V$. Let $\Gamma$ be its boundary. For $(g,F)$ close to the static hole in $C^k$, with null surfaces $r=r_h$, $r=r_c$, we have $g^{rr}=0$ there, and the three operators satisfy the assumptions of Section \ref{sFr}. By Proposition \ref{Prank} their total multiplicities inside $\Gamma$ are those of the static hole. The sum of \eqref{count} over the poles inside $\Gamma$, compared with \eqref{count} for the static hole, gives $\sum\dim\Phys=\mathsf d$.\hfill$\Box$
+
+The proof does not use $\mathsf d\ge1$. So if $\si_0$, $\re\si_0>0$, is not the rate of a growing mode of the static hole, all close stationary solutions have none with rates near $\si_0$. This does not prove stability: nothing follows for rates with $\re\si$ near $0$ or with large $|\im\si|$.
+
+\subsection{Proof of Theorem \ref{T4}}
+By \cite[Theorem 12(a)]{C} a mode of scalar type grows for $D\ge7$, every $0<r_h/r_c<1$ and $Q>Q_*$, for some $l\ge2$ and with a real rate $\si_0>0$. By \cite[Lemma 2]{C} the gauge invariant variables $\mathsf F_{ab}$, $\mathsf F$ of the metric and $\mathsf E_b$ of the field strength of this mode \cite{KI} are smooth at both future horizons. So
+\[h=\mathsf F_{ab}\,\mathbb S\,dx^adx^b+2r^2\,\mathsf F\,\mathbb S\,\ga,\qquad a=\mathsf E_b\,\mathbb S\,dx^b\qquad(x^a=t,r;\ \mathsf E_b\text{ normalised so that $da$ is the field strength})\]
+is an element of $\mathsf S(\si_0)$ with $\cD(h,a)=0$. It is not in $\cK\mathsf S(\si_0)$, because the gauge invariant variables of $\cK v$ vanish. So $\mathsf d\ge1$, and Theorem \ref{T3} applies. The solutions of Theorem \ref{T1} are stationary, their horizons $r=r_h$ and $r=r_c$ are null, and by Theorem \ref{T1}(a) they are as close to the static hole as we wish if $\om$ is small.\hfill$\Box$
+
+If a mode is an eigenvector of the torus $\TT$ and one uses the time of an observer who rotates with the hole, $\pa_{\ts}+\om$ in place of $\pa_{\ts}$, the rate changes by an imaginary number. So $\re\si$ does not depend on this choice.
+
+\section{Special cases and open questions}
+\emph{$D=4$ and $5$.} Here $\sX=\emptyset$, so there is an analytic family through every static hole, for $D=5$ with two independent angular velocities. Theorem \ref{T4} is empty. For $D=4$ and $m_V=0$ \eqref{vec} has the solution $w=\mathsf j(1-f)/r^2+\text{const}$ of the slowly rotating Kerr--Newman--de~Sitter hole. \emph{$Q=Q_*$, $D\ge7$.} Theorem \ref{T1} gives rotating holes near this hole, but not a family through it (for odd $D$ and equal angular momenta there is one \cite[Theorem 1]{I}), and Theorem \ref{T3} says nothing about a mode that leaves $\si=0$. Arbitrarily near the critical hole there are unstable rotating holes, by Theorem \ref{T4} for static holes with a slightly larger charge. \emph{$Q=0$.} The holes of Theorem \ref{T1} are vacuum holes. The static ones have no growing mode: for perturbations of tensor and vector type in every $D$, and of scalar type for $D\le6$, see \cite[Table I]{IK}; for scalar type and $D\ge7$ this is contained in \cite[Theorem 12(a)]{C}, since $Q_*>0$. \emph{$Q=Q_{\rm ext}$.} The zero of $f$ at $r_h$ is double, and our proofs do not apply.
+
+Open are: any lower bound for $\Om_1$; the sign of the change of the critical charge at second order in $\om$; whether an analytic rotating family with given $\om$ goes through the holes in $\sX$; uniqueness for $D>4$; and rotation that is not small.
+
+\section*{Programs}
+The proofs do not use a computer. The folder \texttt{programs} of
+\begin{center}\url{https://github.com/arhancanli/quantavane-rotating-black-holes-every-dimension}\end{center}
+contains two tests of the formulas of Section \ref{sStat} in exact rational arithmetic, at random rational values of all parameters. \texttt{check\_identities.py}: Lemma \ref{Lz} is consistent with the derivative of \eqref{a3}, and \eqref{mas} follows from \eqref{a1}--\eqref{a4} and Lemma \ref{Lz} (199 cases, $D=4$ to $13$, all correct; with one coefficient changed, none is correct). \texttt{check\_linearised.py}: solutions of \eqref{a1}, \eqref{a3}, \eqref{a4} and Lemma \ref{Lz}, as power series in $r$, are inserted into all components of the linearised equations \eqref{EM} that are not zero by symmetry, computed from the curvature, and into \eqref{mas} for both signs (40 cases, $D=4$ to $11$, all correct). In its control the coefficient $\mu$ is changed in \eqref{a3} and Lemma \ref{Lz}: then all five metric components and \eqref{mas} are wrong in all 40 cases. The Maxwell component stays correct, because \eqref{a4} does not contain $\mu$.\ifsecondcontrol\ A second control changes \eqref{a4}, and then the Maxwell component is wrong in all cases.\fi\ There is no program for Sections \ref{sExc} to \ref{sPers}.
+
+\section*{Status}
+This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AKW} A.~Adam, S.~Kitchen, T.~Wiseman, A numerical approach to finding general stationary vacuum black holes, Class.\ Quant.\ Grav.\ 29 (2012) 165002, arXiv:1105.6347.
+\bibitem{Al} A.~N.~Aliev, Rotating black holes in higher dimensional Einstein--Maxwell gravity, Phys.\ Rev.\ D 74 (2006) 024011, arXiv:hep-th/0604207.
+\bibitem{BD1} Y.~Brihaye, T.~Delsate, Charged-rotating black holes and black strings in higher dimensional Einstein--Maxwell theory with a positive cosmological constant, Class.\ Quant.\ Grav.\ 24 (2007) 4691, arXiv:gr-qc/0703146.
+\bibitem{BD2} Y.~Brihaye, T.~Delsate, Charged-rotating black holes in higher-dimensional (A)dS-gravity, Phys.\ Rev.\ D 79 (2009) 105013, arXiv:0806.1583.
+\bibitem{C} A.~Canli, Charged static black holes with a cosmological constant: exactly one critical charge in every dimension $D\ge7$, preprint, version 3.2, December 2026, \url{https://github.com/arhancanli/quantavane-charged-black-hole-stability}. The theorems and lemmas are quoted with the numbers of this version.
+\bibitem{I} A.~Canli, Charged rotating black holes with a positive cosmological constant: existence and instability for small rotation in odd dimensions, preprint, version 1.0, December 2026, \url{https://github.com/arhancanli/quantavane-rotating-black-hole-instability}.
+\bibitem{CCLP} Z.-W.~Chong, M.~Cveti\v c, H.~L\"u, C.~N.~Pope, General non-extremal rotating black holes in minimal five-dimensional gauged supergravity, Phys.\ Rev.\ Lett.\ 95 (2005) 161301, arXiv:hep-th/0506029.
+\bibitem{CDK} P.~T.~Chru\'sciel, E.~Delay, P.~Klinger, Non-singular spacetimes with a negative cosmological constant: IV. Stationary black hole solutions with matter fields, Class.\ Quant.\ Grav.\ 35 (2018) 035007, arXiv:1708.04947.
+\bibitem{CLP} M.~Cveti\v c, H.~L\"u, C.~N.~Pope, Charged Kerr--de~Sitter black holes in five dimensions, Phys.\ Lett.\ B 598 (2004) 273, arXiv:hep-th/0406196.
+\bibitem{DR} M.~Dafermos, I.~Rodnianski, The red-shift effect and radiation decay on black hole spacetimes, Commun.\ Pure Appl.\ Math.\ 62 (2009) 859, arXiv:gr-qc/0512119.
+\bibitem{DL} R.~Deshpande, O.~Lunin, Rotating Einstein--Maxwell black holes in odd dimensions, JHEP 06 (2025) 066, arXiv:2411.01795.
+\bibitem{DS} O.~J.~C.~Dias, J.~E.~Santos, Origin of the \RN--de~Sitter instability, Phys.\ Rev.\ D 102 (2020) 124039, arXiv:2005.03673.
+\bibitem{FKMP} M.~B.~Fr\"ob, I.~Khavkine, T.~M\'alek, V.~Pravda, On well-posedness and algebraic type of the five-dimensional charged rotating black hole with two equal-magnitude angular momenta, Eur.\ Phys.\ J.\ C 82 (2022) 215, arXiv:2112.13266.
+\bibitem{GLPP} G.~W.~Gibbons, H.~L\"u, D.~N.~Page, C.~N.~Pope, The general Kerr--de~Sitter metrics in all dimensions, J.\ Geom.\ Phys.\ 53 (2005) 49, arXiv:hep-th/0404008.
+\bibitem{Hi1} P.~Hintz, Non-linear stability of the Kerr--Newman--de~Sitter family of charged black holes, Ann.\ PDE 4 (2018) 11, arXiv:1612.04489.
+\bibitem{Hi2} P.~Hintz, Uniqueness of Kerr--Newman--de~Sitter black holes with small angular momenta, Ann.\ Henri Poincar\'e 19 (2018) 607, arXiv:1702.05239.
+\bibitem{HV} P.~Hintz, A.~Vasy, The global non-linear stability of the Kerr--de~Sitter family of black holes, Acta Math.\ 220 (2018) 1, arXiv:1606.04014.
+\bibitem{IK} A.~Ishibashi, H.~Kodama, Perturbations and stability of static black holes in higher dimensions, Prog.\ Theor.\ Phys.\ Suppl.\ 189 (2011) 165, arXiv:1103.6148.
+\bibitem{KL} G.~Keller, C.~Liverani, Stability of the spectrum for transfer operators, Ann.\ Sc.\ Norm.\ Super.\ Pisa (4) 28 (1999) 141.
+\bibitem{KNV} J.~Kunz, F.~Navarro-L\'erida, J.~Viebahn, Charged rotating black holes in odd dimensions, Phys.\ Lett.\ B 639 (2006) 362, arXiv:hep-th/0605075.
+\bibitem{Ko} H.~Kodama, Perturbative uniqueness of black holes near the static limit in arbitrary dimensions, Prog.\ Theor.\ Phys.\ 112 (2004) 249, arXiv:hep-th/0403239.
+\bibitem{KI} H.~Kodama, A.~Ishibashi, Master equations for perturbations of generalized static black holes with charge in higher dimensions, Prog.\ Theor.\ Phys.\ 111 (2004) 29, arXiv:hep-th/0308128.
+\bibitem{KZ} R.~A.~Konoplya, A.~Zhidenko, Instability of higher dimensional charged black holes in the de~Sitter world, Phys.\ Rev.\ Lett.\ 103 (2009) 161101, arXiv:0809.2822.
+\bibitem{PV} O.~L.~Petersen, A.~Vasy, Stationarity and Fredholm theory in subextremal Kerr--de~Sitter spacetimes, SIGMA 20 (2024) 052, arXiv:2306.09213.
+\bibitem{Ta} K.~Tanabe, Charged rotating black holes at large $D$, arXiv:1605.08854 (2016).
+\bibitem{Va} A.~Vasy, Microlocal analysis of asymptotically hyperbolic and Kerr--de~Sitter spaces, with an appendix by S.~Dyatlov, Invent.\ Math.\ 194 (2013) 381, arXiv:1012.4391.
+\bibitem{Wa} C.~M.~Warnick, On quasinormal modes of asymptotically anti-de~Sitter black holes, Commun.\ Math.\ Phys.\ 333 (2015) 959, arXiv:1306.5760.
+\end{thebibliography}
+\end{document}
